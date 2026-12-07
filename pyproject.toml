@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "statute"
+version = "0.1.0"
+description = "Finding the statutory articles that answer a citizen's legal question (BSARD, French): BM25, dense, fine-tuned, hybrid, HyDE and LLM reranking, measured."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "pandas>=2.0", "rank-bm25>=0.2.2"]
+
+[project.optional-dependencies]
+models = ["torch>=2.1", "transformers>=4.45", "sentence-transformers>=3.0", "huggingface_hub>=0.24"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+statute = "statute.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["SIM905"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
